@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thrived — Finish. Verified.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --thrived-primary: #6D28D9;
+      --thrived-dark: #0B0F1A;
+      --thrived-gold: #F59E0B;
+      --thrived-n900: #0F172A;
+      --thrived-n700: #334155;
+      --thrived-n200: #E2E8F0;
+      --thrived-n50: #F8FAFC;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--thrived-n50);
+      color: var(--thrived-n900);
+    }
+
+    .backdrop-blur {
+      backdrop-filter: blur(12px);
+    }
+
+    .modal-hidden {
+      display: none;
+    }
+
+    .site-nav {
+      background: rgba(11, 15, 26, 0.82);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-[var(--thrived-n900)]">
+  <div id="thrived-page" class="min-h-screen">
+    <header class="site-nav sticky top-0 z-40 border-b border-white/10 backdrop-blur">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <a href="#home" class="group flex items-center gap-3">
+          <img src="/logo-thrived.jpg" alt="Thrived logo" class="h-9 w-auto drop-shadow" onerror="this.style.display='none';">
+          <span class="text-lg font-semibold tracking-wide text-white">Thrived</span>
+        </a>
+        <nav class="hidden items-center gap-6 text-white/90 md:flex">
+          <a id="nav-how" href="#how" class="transition hover:text-white">How it works</a>
+          <a id="nav-integrations" href="#integrations" class="transition hover:text-white">Integrations</a>
+          <a id="nav-pricing" href="#pricing" class="transition hover:text-white">Pricing</a>
+          <a id="nav-contact" href="#contact" class="transition hover:text-white">Contact</a>
+          <div class="flex items-center gap-1 text-white/80">
+            <button id="switch-en" aria-label="English" class="rounded-md px-2 py-1">EN</button>
+            <span class="opacity-60">/</span>
+            <button id="switch-fr" aria-label="Français" class="rounded-md px-2 py-1">FR</button>
+          </div>
+          <button id="nav-cta" data-open-modal="demo" class="ml-2 inline-flex items-center gap-2 rounded-2xl bg-[var(--thrived-gold)] px-4 py-2 font-semibold text-[var(--thrived-dark)] shadow transition hover:shadow-lg">Book a demo</button>
+        </nav>
+        <div class="flex items-center gap-3 md:hidden">
+          <div class="flex items-center gap-1 text-white/80">
+            <button id="switch-en-mobile" aria-label="English" class="rounded-md px-2 py-1">EN</button>
+            <span class="opacity-60">/</span>
+            <button id="switch-fr-mobile" aria-label="Français" class="rounded-md px-2 py-1">FR</button>
+          </div>
+          <button id="nav-demo-mobile" data-open-modal="demo" class="inline-flex items-center rounded-xl bg-[var(--thrived-gold)] px-3 py-2 font-semibold text-[var(--thrived-dark)] shadow">Demo</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="relative overflow-hidden">
+        <div class="absolute inset-0 -z-10" aria-hidden="true" id="hero-background"></div>
+        <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:px-8">
+          <div class="text-white">
+            <h1 id="hero-h1" class="text-4xl font-extrabold leading-tight drop-shadow-sm sm:text-5xl lg:text-6xl">
+              Turn every finish into a verifiable digital medal
+            </h1>
+            <p id="hero-sub" class="mt-4 max-w-prose text-lg text-white/90 sm:text-xl">
+              Organizer-branded, walletless claiming, and instant verification—preserved on-chain and delightful to share.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <button id="hero-pricing" data-open-modal="pricing" class="inline-flex items-center gap-2 rounded-2xl bg-[var(--thrived-gold)] px-5 py-3 font-semibold text-[var(--thrived-dark)] shadow hover:shadow-lg">
+                Request pricing
+              </button>
+              <button id="hero-see-how" class="inline-flex items-center gap-2 rounded-2xl border border-white/30 px-5 py-3 font-semibold text-white transition hover:bg-white/10">
+                See how it works
+              </button>
+            </div>
+            <p id="hero-trust" class="mt-6 text-sm text-white/80">GDPR-aligned • Walletless claims • Timing-feed native</p>
+          </div>
+          <div class="relative">
+            <div class="flex aspect-[16/10] w-full items-center justify-center rounded-3xl bg-white/5 shadow-2xl ring-1 ring-white/10">
+              <div class="p-8 text-center">
+                <div class="text-2xl font-semibold text-white">Thrived</div>
+                <div id="hero-tagline" class="mt-2 font-extrabold tracking-wide text-[var(--thrived-gold)]">Finish. Verified.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-[var(--thrived-n50)] py-14 sm:py-18">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="pso-title" class="mb-6 text-2xl font-semibold tracking-tight text-[var(--thrived-dark)] sm:text-3xl">From problem → solution → outcome</h2>
+          <div id="pso-cards" class="grid gap-6 md:grid-cols-3"></div>
+        </div>
+      </section>
+
+      <section class="bg-white/40 py-14 sm:py-18">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="features-title" class="mb-6 text-2xl font-semibold tracking-tight text-[var(--thrived-dark)] sm:text-3xl">Features that wow</h2>
+          <div id="features-grid" class="grid gap-6 md:grid-cols-3"></div>
+        </div>
+      </section>
+
+      <section id="how" class="bg-[var(--thrived-n50)] py-14 sm:py-18">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="how-title" class="mb-6 text-2xl font-semibold tracking-tight text-[var(--thrived-dark)] sm:text-3xl">How it works</h2>
+          <ol id="how-steps" class="grid list-decimal gap-6 pl-6 md:grid-cols-3"></ol>
+        </div>
+      </section>
+
+      <section id="integrations" class="bg-white/40 py-14 sm:py-18">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="integrations-title" class="mb-6 text-2xl font-semibold tracking-tight text-[var(--thrived-dark)] sm:text-3xl">Integrations</h2>
+          <div id="integrations-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+        </div>
+      </section>
+
+      <section class="bg-[var(--thrived-n50)] py-14 sm:py-18">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="testimonials-title" class="mb-6 text-2xl font-semibold tracking-tight text-[var(--thrived-dark)] sm:text-3xl">Testimonials</h2>
+          <div id="testimonials-grid" class="grid gap-6 md:grid-cols-2"></div>
+        </div>
+      </section>
+
+      <section id="pricing" class="bg-white/40 py-14 sm:py-18">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="pricing-title" class="mb-6 text-2xl font-semibold tracking-tight text-[var(--thrived-dark)] sm:text-3xl">Pricing</h2>
+          <p id="pricing-kicker" class="mb-6 text-[var(--thrived-n700)]">We tailor packages to your event size, integrations, and support level.</p>
+          <div id="pricing-grid" class="grid gap-6 md:grid-cols-3"></div>
+          <p id="pricing-note" class="mt-6 text-xs text-[var(--thrived-n700)]">Commercial details are finalized in a conversation.</p>
+        </div>
+      </section>
+
+      <section class="bg-[var(--thrived-n50)] py-14 sm:py-18">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="faq-title" class="mb-6 text-2xl font-semibold tracking-tight text-[var(--thrived-dark)] sm:text-3xl">Frequently asked questions</h2>
+          <div id="faq-grid" class="grid gap-6 md:grid-cols-2"></div>
+        </div>
+      </section>
+
+      <section id="legal" class="bg-white/40 py-14 sm:py-18">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="legal-title" class="mb-6 text-2xl font-semibold tracking-tight text-[var(--thrived-dark)] sm:text-3xl">Legal & security (overview)</h2>
+          <div id="legal-grid" class="grid gap-6 md:grid-cols-3"></div>
+          <p id="legal-note" class="mt-6 text-xs text-[var(--thrived-n700)]">Privacy policy, Terms, DPA, and Cookies available on request.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="bg-[var(--thrived-n50)] py-14 sm:py-18">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="contact-title" class="mb-6 text-2xl font-semibold tracking-tight text-[var(--thrived-dark)] sm:text-3xl">Request pricing or a demo</h2>
+          <div class="mx-auto max-w-3xl rounded-3xl bg-white p-6 shadow ring-1 ring-slate-100">
+            <div id="contact-form-main" class="contact-form" data-compact="false"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-12 border-t border-slate-200/70">
+      <div class="mx-auto flex flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-[var(--thrived-n700)] sm:flex-row sm:px-6 lg:px-8">
+        <p id="footer-rights">© <span id="footer-year"></span> Thrived. All rights reserved.</p>
+        <nav class="flex items-center gap-4">
+          <a href="#legal" class="hover:text-[var(--thrived-primary)]">Privacy</a>
+          <a href="#legal" class="hover:text-[var(--thrived-primary)]">Terms</a>
+          <a href="#legal" class="hover:text-[var(--thrived-primary)]">Security</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <div id="contact-modal" class="modal-hidden fixed inset-0 z-50 items-center justify-center p-4">
+    <div id="modal-backdrop" class="absolute inset-0 bg-black/50"></div>
+    <div class="relative z-10 w-full max-w-2xl rounded-3xl bg-white p-6 shadow-xl ring-1 ring-slate-100">
+      <button id="modal-close" aria-label="Close" class="absolute right-4 top-4 text-slate-500 transition hover:text-slate-700">✕</button>
+      <div class="max-w-xl">
+        <h3 id="modal-title" class="text-2xl font-semibold">Request pricing</h3>
+        <p id="modal-kicker" class="mb-5 text-[var(--thrived-n700)]">Share a few details and we’ll tailor the package to your event.</p>
+        <div id="contact-form-modal" class="contact-form" data-compact="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        tagline: 'Finish. Verified.',
+        nav: { how: 'How it works', integrations: 'Integrations', pricing: 'Pricing', contact: 'Contact' },
+        cta: { requestPricing: 'Request pricing', bookDemo: 'Book a demo', demoShort: 'Demo', seeHow: 'See how it works' },
+        hero: {
+          h1: 'Turn every finish into a verifiable digital medal',
+          sub: 'Organizer-branded, walletless claiming, and instant verification—preserved on-chain and delightful to share.',
+          trust: 'GDPR-aligned • Walletless claims • Timing-feed native'
+        },
+        pso: {
+          title: 'From problem → solution → outcome',
+          cards: [
+            { title: 'Results that disappear', body: 'PDFs and old result pages get lost. Thrived keeps finishes on the record.' },
+            { title: 'Proof you can trust', body: 'Tamper-resistant, verifiable certificates to prove every finish in seconds.' },
+            { title: 'Shareable celebration', body: 'Sponsored-ready stories that athletes add to LinkedIn, Strava, and socials.' },
+          ]
+        },
+        features: {
+          title: 'What makes Thrived different',
+          cards: [
+            { title: 'Wallet-free onboarding', desc: 'Athletes claim with email or QR—no wallets or crypto hurdles.' },
+            { title: 'Organizer branding', desc: 'Match your race kit with flexible, sponsor-ready themes and layouts.' },
+            { title: 'Timing-native integrations', desc: 'Hook into MYLAPS, Race Result, Strava, Garmin, and more without friction.' },
+            { title: 'On-chain permanence', desc: 'Finishes are cryptographically anchored for tamper-proof validation.' },
+            { title: 'Analytics dashboard', desc: 'Understand reach, shares, and alumni loyalty from one dashboard.' },
+            { title: 'Sponsor activations', desc: 'Unlock new inventory: certificates, badges, and share-ready placements.' },
+          ]
+        },
+        how: {
+          title: 'How it works',
+          steps: [
+            { h: 'Connect your timing', p: 'Sync live feeds or upload CSV via secure dashboard or API.' },
+            { h: 'Brand the experience', p: 'Pick templates, add sponsors, and customize medal stories.' },
+            { h: 'Launch and celebrate', p: 'Athletes claim instantly, share everywhere, and keep proof forever.' },
+          ]
+        },
+        integrations: {
+          title: 'Integrations',
+          providers: [
+            { name: 'MYLAPS / Sporthive', note: 'Timing feed' },
+            { name: 'RACE RESULT', note: 'Timing feed' },
+            { name: 'Strava / Garmin', note: 'Athlete context' },
+            { name: 'Tezos', note: 'Low-carbon chain' },
+          ]
+        },
+        testimonials: {
+          title: 'Proof they love it',
+          items: [
+            { quote: 'Crossing the line was unforgettable—and now it’s officially recorded. I added my certificate on LinkedIn. Proof forever.', author: 'Alex Morton' },
+            { quote: 'Thrived turned my finishes into verified certificates I can share and keep for life.', author: 'Jordan McKay' },
+          ]
+        },
+        pricing: {
+          title: 'Pricing & packages',
+          kicker: 'We tailor packages to your event size, integrations, and support level.',
+          plans: [
+            { name: 'Launch', for: 'One-off races', cta: 'Request pricing', features: [
+              'Verifiable finisher certificates (organizer branding)',
+              'Share pages + social previews',
+              'CSV import or timing feed (MYLAPS / RACE RESULT)',
+              'Off-chain personal data (GDPR-aligned)',
+              'Baseline analytics dashboard'] },
+            { name: 'Scale', for: 'Series / growth', cta: 'Request pricing', features: [
+              'Everything in Launch',
+              'API access & live sync',
+              'Custom certificate layouts',
+              'Team accounts & roles',
+              'Race-week priority support',
+              'Sponsor placements'] },
+            { name: 'Enterprise', for: 'Flagship events', cta: 'Talk to sales', features: [
+              'Everything in Scale',
+              'SSO (SAML/SCIM) & access controls',
+              'Advanced analytics & exports',
+              'Uptime & incident comms',
+              'Custom integrations / onboarding',
+              'Dedicated customer success'] },
+          ],
+          note: 'Commercial details are finalized in a conversation.'
+        },
+        faq: {
+          title: 'Frequently asked questions',
+          qs: [
+            { q: 'Do athletes need a wallet?', a: 'No. Email or QR is enough; wallets are optional.' },
+            { q: 'Personal data on-chain?', a: 'No personal data is written on-chain.' },
+            { q: 'Which timing systems are supported?', a: 'MYLAPS, RACE RESULT, or CSV/API uploads.' },
+            { q: 'How fast can we launch?', a: 'Most organizers launch after a quick configuration.' },
+            { q: 'White-label ready?', a: 'Yes—certificates match your event brand.' },
+          ]
+        },
+        legal: {
+          title: 'Legal & security (overview)',
+          blocks: [
+            { h: 'Roles & basis', items: ['Processor for event data', 'Controller for accounts/analytics', 'Contract + Legitimate interest + Consent'] },
+            { h: 'Privacy by design', items: ['No personal data on-chain', 'Non-transferable tokens', 'Masking/revocation in UI', 'EU data residency'] },
+            { h: 'Security', items: ['Encryption in transit/at rest', 'SSO/MFA for team', 'Logging', 'Incident response & notification'] },
+          ],
+          note: 'Privacy policy, Terms, DPA, and Cookies available on request.'
+        },
+        contact: { title: 'Request pricing or a demo' },
+        form: {
+          iAmInterestedIn: 'I’m interested in…',
+          name: 'Full name', email: 'Work email', org: 'Organization / Event', role: 'Role',
+          country: 'Country', eventType: 'Event type', size: 'Finishers', timing: 'Timing provider', otherCsv: 'Other / CSV', goLive: 'Desired go-live (MM/YYYY)',
+          message: 'Message', placeholder: 'Size, date(s), and timing provider…',
+          consent: 'I agree to be contacted about Thrived.', submit: 'Submit request', success: 'Thank you! We’ll be in touch shortly.',
+          roleOptions: [
+            {label:'Organizer', value:'organizer'}, {label:'Timer', value:'timing'}, {label:'Sponsor', value:'sponsor'}, {label:'Other', value:'other'}
+          ],
+          countryOptions: [
+            {label:'United States', value:'US'}, {label:'Canada', value:'CA'}, {label:'United Kingdom', value:'UK'}, {label:'France', value:'FR'}, {label:'Other', value:'OTHER'}
+          ],
+          eventTypeOptions: [
+            {label:'Marathon', value:'marathon'}, {label:'Half marathon', value:'half'}, {label:'Trail/Ultra', value:'trail'}, {label:'Triathlon', value:'tri'}, {label:'Hyrox/OCR', value:'ocr'}, {label:'Other', value:'other'}
+          ],
+          sizeOptions: [
+            {label:'< 1,000', value:'lt1k'}, {label:'1–5k', value:'1to5k'}, {label:'5–10k', value:'5to10k'}, {label:'10k+', value:'gt10k'}
+          ],
+        },
+        footer: { rights: 'All rights reserved.' },
+        modal: { pricingTitle: 'Request pricing', demoTitle: 'Book a demo', kicker: 'Share a few details and we’ll tailor the package to your event.' }
+      },
+      fr: {
+        tagline: 'Finish. Verified.',
+        nav: { how: 'Fonctionnement', integrations: 'Intégrations', pricing: 'Tarifs', contact: 'Contact' },
+        cta: { requestPricing: 'Demander un tarif', bookDemo: 'Demander une démo', demoShort: 'Démo', seeHow: 'Voir comment ça marche' },
+        hero: {
+          h1: 'Transformez chaque arrivée en médaille numérique vérifiable',
+          sub: 'Identité organisateur, parcours sans wallet et vérification instantanée—ancrées on-chain et prêtes à partager.',
+          trust: 'Conforme RGPD • Réclamation sans wallet • Natif flux chrono'
+        },
+        pso: {
+          title: 'Du problème → à la solution → au résultat',
+          cards: [
+            { title: 'Résultats qui disparaissent', body: 'PDF et anciennes pages de résultats se perdent. Thrived garde les arrivées officielles.' },
+            { title: 'Preuve de confiance', body: 'Certificats infalsifiables et vérifiables pour prouver chaque arrivée en quelques secondes.' },
+            { title: 'Célébration partageable', body: 'Histoires sponsorisables que les athlètes ajoutent sur LinkedIn, Strava et les réseaux.' },
+          ]
+        },
+        features: {
+          title: 'Ce qui différencie Thrived',
+          cards: [
+            { title: 'Onboarding sans wallet', desc: 'Les athlètes réclament via email ou QR—aucun wallet ni crypto.' },
+            { title: 'Branding organisateur', desc: 'Adaptez vos certificats et espaces sponsor à vos couleurs.' },
+            { title: 'Intégrations chrono natives', desc: 'Connectez MYLAPS, Race Result, Strava, Garmin et plus sans friction.' },
+            { title: 'Pérennité on-chain', desc: 'Les arrivées sont ancrées cryptographiquement pour une validation fiable.' },
+            { title: 'Tableau analytique', desc: 'Mesurez portée, partages et fidélisation dans un seul dashboard.' },
+            { title: 'Activations sponsors', desc: 'Créez de nouveaux emplacements : certificats, badges, et formats partageables.' },
+          ]
+        },
+        how: {
+          title: 'Fonctionnement',
+          steps: [
+            { h: 'Connectez votre chrono', p: 'Synchronisez flux live ou importez un CSV via dashboard sécurisé ou API.' },
+            { h: 'Brandissez l’expérience', p: 'Choisissez modèles, intégrez sponsors et personnalisez la médaille.' },
+            { h: 'Lancez et célébrez', p: 'Les athlètes réclament instantanément, partagent partout et gardent la preuve à vie.' },
+          ]
+        },
+        integrations: {
+          title: 'Intégrations',
+          providers: [
+            { name: 'MYLAPS / Sporthive', note: 'Flux chrono' },
+            { name: 'RACE RESULT', note: 'Flux chrono' },
+            { name: 'Strava / Garmin', note: 'Contexte athlète' },
+            { name: 'Tezos', note: 'Blockchain bas carbone' },
+          ]
+        },
+        testimonials: {
+          title: 'Ils témoignent',
+          items: [
+            { quote: 'Passer la ligne, c’était inoubliable—et maintenant c’est officiellement enregistré. J’ai ajouté mon certificat sur LinkedIn. Une preuve pour toujours.', author: 'Aude Le Roy' },
+            { quote: 'Thrived a transformé chacune de mes arrivées en certificat vérifiable à partager et garder à vie.', author: 'Pierre Corre' },
+          ]
+        },
+        pricing: {
+          title: 'Tarifs & forfaits',
+          kicker: 'Nous adaptons l’offre à la taille de votre événement, à vos intégrations et au support souhaité.',
+          plans: [
+            { name: 'Launch', for: 'Courses uniques', cta: 'Demander un tarif', features: [
+              'Certificats finisher vérifiables (branding organisateur)',
+              'Pages de partage + aperçus sociaux',
+              'Import CSV ou flux chrono (MYLAPS / RACE RESULT)',
+              'Données perso hors-chaîne (conforme RGPD)',
+              'Tableau de bord analytique basique'] },
+            { name: 'Scale', for: 'Séries / croissance', cta: 'Demander un tarif', features: [
+              'Tout Launch',
+              'Accès API & synchro live',
+              'Modèles de certificats personnalisés',
+              'Comptes équipe & rôles',
+              'Support prioritaire semaine de course',
+              'Emplacements sponsor'] },
+            { name: 'Enterprise', for: 'Événements majeurs', cta: 'Contacter les ventes', features: [
+              'Tout Scale',
+              'SSO (SAML/SCIM) & contrôles d’accès',
+              'Analytique avancée & exports',
+              'Disponibilité & communication incidents',
+              'Intégrations / onboarding sur mesure',
+              'Customer success dédié'] },
+          ],
+          note: 'Les détails commerciaux sont finalisés lors d’un échange.'
+        },
+        faq: {
+          title: 'Questions fréquentes',
+          qs: [
+            { q: 'Faut-il un wallet ?', a: 'Non. Email/QR suffit ; le wallet est optionnel.' },
+            { q: 'Des données perso sur la blockchain ?', a: 'Non. Aucune donnée personnelle n’est inscrite on-chain.' },
+            { q: 'Systèmes de chrono pris en charge ?', a: 'MYLAPS, RACE RESULT ou CSV/API.' },
+            { q: 'Délai de mise en place ?', a: 'La plupart des organisateurs lancent après une configuration rapide.' },
+            { q: 'Marque blanche ?', a: 'Oui—certificats aux couleurs de votre événement.' },
+          ]
+        },
+        legal: {
+          title: 'Juridique & sécurité (aperçu)',
+          blocks: [
+            { h: 'Rôles & bases', items: ['Sous-traitant pour les données événement', 'Responsable pour comptes/analytics', 'Contrat + Intérêt légitime + Consentement'] },
+            { h: 'Privacy by design', items: ['Aucune donnée perso on-chain', 'Jetons non transférables', 'Masquage/révocation dans l’interface', 'Résidence des données UE'] },
+            { h: 'Sécurité', items: ['Chiffrement en transit/au repos', 'SSO/MFA pour l’équipe', 'Journalisation', 'Réponse incident & notification'] },
+          ],
+          note: 'Politique de confidentialité, CGU, DPA et Cookies disponibles sur demande.'
+        },
+        contact: { title: 'Demander un tarif ou une démo' },
+        form: {
+          iAmInterestedIn: 'Je suis intéressé(e) par…',
+          name: 'Nom complet', email: 'Email pro', org: 'Organisation / Événement', role: 'Rôle',
+          country: 'Pays', eventType: 'Type d’événement', size: 'Nombre de finishers', timing: 'Système de chrono', otherCsv: 'Autre / CSV', goLive: 'Mise en ligne souhaitée (MM/AAAA)',
+          message: 'Message', placeholder: 'Taille, date(s) et prestataire de chrono…',
+          consent: 'J’accepte d’être contacté au sujet de Thrived.', submit: 'Envoyer la demande', success: 'Merci ! Nous revenons vers vous rapidement.',
+          roleOptions: [
+            {label:'Organisateur', value:'organizer'}, {label:'Chronométreur', value:'timing'}, {label:'Sponsor', value:'sponsor'}, {label:'Autre', value:'other'}
+          ],
+          countryOptions: [
+            {label:'France', value:'FR'}, {label:'Belgique', value:'BE'}, {label:'Suisse', value:'CH'}, {label:'Royaume-Uni', value:'UK'}, {label:'Autre', value:'OTHER'}
+          ],
+          eventTypeOptions: [
+            {label:'Marathon', value:'marathon'}, {label:'Semi', value:'half'}, {label:'Trail/Ultra', value:'trail'}, {label:'Triathlon', value:'tri'}, {label:'Hyrox/OCR', value:'ocr'}, {label:'Autre', value:'other'}
+          ],
+          sizeOptions: [
+            {label:'< 1 000', value:'lt1k'}, {label:'1–5k', value:'1to5k'}, {label:'5–10k', value:'5to10k'}, {label:'10k+', value:'gt10k'}
+          ],
+        },
+        footer: { rights: 'Tous droits réservés.' },
+        modal: { pricingTitle: 'Demander un tarif', demoTitle: 'Demander une démo', kicker: 'Partagez quelques infos et nous adaptons l’offre à votre événement.' }
+      }
+    };
+
+    const state = {
+      lang: 'en',
+      leadType: 'pricing',
+    };
+
+    const icons = ['🏁', '🛡️', '📈'];
+
+    function $(selector) {
+      return document.querySelector(selector);
+    }
+
+    function createEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function renderNav(t) {
+      setText('nav-how', t.nav.how);
+      setText('nav-integrations', t.nav.integrations);
+      setText('nav-pricing', t.nav.pricing);
+      setText('nav-contact', t.nav.contact);
+      setText('nav-cta', t.cta.bookDemo);
+      setText('nav-demo-mobile', t.cta.demoShort);
+    }
+
+    function updateLangButtons() {
+      const isEn = state.lang === 'en';
+      const enClasses = 'bg-white/15 text-white';
+      const hover = 'hover:bg-white/10';
+      const buttons = [
+        { id: 'switch-en', active: isEn },
+        { id: 'switch-fr', active: !isEn },
+        { id: 'switch-en-mobile', active: isEn },
+        { id: 'switch-fr-mobile', active: !isEn },
+      ];
+      buttons.forEach(({ id, active }) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = 'rounded-md px-2 py-1 ' + (active ? enClasses : hover);
+      });
+    }
+
+    function renderHero(t) {
+      setText('hero-h1', t.hero.h1);
+      setText('hero-sub', t.hero.sub);
+      setText('hero-trust', t.hero.trust);
+      setText('hero-pricing', t.cta.requestPricing);
+      setText('hero-see-how', t.cta.seeHow);
+      setText('hero-tagline', t.tagline);
+    }
+
+    function renderPSO(t) {
+      setText('pso-title', t.pso.title);
+      const container = document.getElementById('pso-cards');
+      container.innerHTML = '';
+      t.pso.cards.forEach((card, index) => {
+        const wrapper = createEl('div', 'rounded-2xl bg-white p-6 shadow ring-1 ring-slate-100');
+        const icon = createEl('div', 'mb-2 text-2xl', icons[index] || icons[icons.length - 1]);
+        const title = createEl('h3', 'mb-1 text-lg font-semibold', card.title);
+        const body = createEl('p', 'leading-relaxed text-slate-700', card.body);
+        wrapper.append(icon, title, body);
+        container.appendChild(wrapper);
+      });
+    }
+
+    function renderFeatures(t) {
+      setText('features-title', t.features.title);
+      const container = document.getElementById('features-grid');
+      container.innerHTML = '';
+      t.features.cards.forEach((card, index) => {
+        const wrapper = createEl('div', 'rounded-2xl bg-white p-6 shadow ring-1 ring-slate-100');
+        if (card.badge) {
+          const badge = createEl('span', 'mb-3 inline-flex items-center rounded-full bg-[var(--thrived-primary)]/10 px-3 py-1 text-xs font-semibold text-[var(--thrived-primary)]', card.badge);
+          wrapper.appendChild(badge);
+        } else if (index < 1) {
+          // keep spacing consistent when no explicit badge
+        }
+        const title = createEl('h4', 'mb-2 text-lg font-semibold', card.title);
+        const desc = createEl('p', 'leading-relaxed text-slate-700', card.desc);
+        wrapper.append(title, desc);
+        container.appendChild(wrapper);
+      });
+    }
+
+    function renderHow(t) {
+      setText('how-title', t.how.title);
+      const container = document.getElementById('how-steps');
+      container.innerHTML = '';
+      t.how.steps.forEach(step => {
+        const item = createEl('li', 'rounded-2xl bg-white p-6 shadow ring-1 ring-slate-100');
+        const title = createEl('h4', 'mb-2 text-lg font-semibold', step.h);
+        const body = createEl('p', 'leading-relaxed text-slate-600', step.p);
+        item.append(title, body);
+        container.appendChild(item);
+      });
+    }
+
+    function renderIntegrations(t) {
+      setText('integrations-title', t.integrations.title);
+      const container = document.getElementById('integrations-grid');
+      container.innerHTML = '';
+      t.integrations.providers.forEach(provider => {
+        const card = createEl('div', 'rounded-2xl bg-white p-5 text-center shadow ring-1 ring-slate-100');
+        card.append(
+          createEl('div', 'mb-1 text-lg font-semibold', provider.name),
+          createEl('div', 'text-sm text-slate-600', provider.note)
+        );
+        container.appendChild(card);
+      });
+    }
+
+    function renderTestimonials(t) {
+      setText('testimonials-title', t.testimonials.title);
+      const container = document.getElementById('testimonials-grid');
+      container.innerHTML = '';
+      t.testimonials.items.forEach(item => {
+        const block = createEl('blockquote', 'rounded-2xl bg-white p-6 shadow ring-1 ring-slate-100');
+        const quote = createEl('p', 'text-lg', `“${item.quote}”`);
+        const footer = createEl('footer', 'mt-3 text-sm text-slate-600', `— ${item.author}`);
+        block.append(quote, footer);
+        container.appendChild(block);
+      });
+    }
+
+    function renderPricing(t) {
+      setText('pricing-title', t.pricing.title);
+      setText('pricing-kicker', t.pricing.kicker);
+      setText('pricing-note', t.pricing.note);
+      const container = document.getElementById('pricing-grid');
+      container.innerHTML = '';
+      t.pricing.plans.forEach((plan, index) => {
+        const card = createEl('div', 'flex flex-col rounded-2xl bg-white p-6 shadow ring-1 ring-slate-100');
+        const header = createEl('div', 'flex items-start justify-between');
+        header.append(
+          createEl('h4', 'text-xl font-semibold', plan.name),
+          (() => {
+            const span = createEl('span', 'inline-flex items-center rounded-full bg-[var(--thrived-primary)]/10 px-3 py-1 text-xs font-semibold text-[var(--thrived-primary)]', plan.for);
+            return span;
+          })()
+        );
+        const list = createEl('ul', 'mt-4 space-y-2 text-slate-700');
+        plan.features.forEach(feature => {
+          const li = createEl('li', 'flex gap-2');
+          const dot = createEl('span', 'mt-1 h-2.5 w-2.5 rounded-full bg-[var(--thrived-gold)]');
+          const text = createEl('span', '', feature);
+          li.append(dot, text);
+          list.appendChild(li);
+        });
+        const footer = createEl('div', 'mt-6 border-t border-slate-100 pt-4');
+        const lead = index === 2 ? 'demo' : 'pricing';
+        const button = createEl('button', 'w-full rounded-2xl bg-[var(--thrived-gold)] px-4 py-3 font-semibold text-[var(--thrived-dark)] shadow hover:shadow-lg', plan.cta);
+        button.setAttribute('data-open-modal', lead);
+        footer.appendChild(button);
+        card.append(header, list, footer);
+        container.appendChild(card);
+      });
+    }
+
+    function renderFaq(t) {
+      setText('faq-title', t.faq.title);
+      const container = document.getElementById('faq-grid');
+      container.innerHTML = '';
+      t.faq.qs.forEach(item => {
+        const details = createEl('details', 'rounded-2xl bg-white p-5 shadow ring-1 ring-slate-100');
+        const summary = createEl('summary', 'cursor-pointer font-semibold', item.q);
+        const body = createEl('p', 'mt-2 text-slate-700', item.a);
+        details.append(summary, body);
+        container.appendChild(details);
+      });
+    }
+
+    function renderLegal(t) {
+      setText('legal-title', t.legal.title);
+      setText('legal-note', t.legal.note);
+      const container = document.getElementById('legal-grid');
+      container.innerHTML = '';
+      t.legal.blocks.forEach(block => {
+        const card = createEl('div', 'rounded-2xl bg-white p-6 shadow ring-1 ring-slate-100');
+        const title = createEl('h4', 'mb-2 font-semibold', block.h);
+        const list = createEl('ul', 'list-disc space-y-1 pl-5 text-slate-700');
+        block.items.forEach(item => {
+          list.appendChild(createEl('li', '', item));
+        });
+        card.append(title, list);
+        container.appendChild(card);
+      });
+    }
+
+    function renderFooter(t) {
+      const year = new Date().getFullYear();
+      setText('footer-year', year);
+      const footerText = document.getElementById('footer-rights');
+      if (footerText) {
+        footerText.innerHTML = `© <span id="footer-year">${year}</span> Thrived. ${t.footer.rights}`;
+      }
+    }
+
+    function buildSelect(name, multiple, options) {
+      const select = createEl('select', 'w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--thrived-primary)] bg-white');
+      select.name = name;
+      select.id = name;
+      if (multiple) {
+        select.multiple = true;
+        select.size = 4;
+      }
+      options.forEach(opt => {
+        const option = document.createElement('option');
+        option.value = opt.value;
+        option.textContent = opt.label;
+        select.appendChild(option);
+      });
+      return select;
+    }
+
+    function buildInput(name, type, placeholder) {
+      const input = createEl('input', 'w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--thrived-primary)]');
+      input.name = name;
+      input.id = name;
+      input.type = type || 'text';
+      if (placeholder) input.placeholder = placeholder;
+      if (type === 'email') input.required = true;
+      return input;
+    }
+
+    function renderContactForms(t) {
+      const containers = document.querySelectorAll('.contact-form');
+      containers.forEach(container => {
+        const compact = container.dataset.compact === 'true';
+        const preset = container.dataset.leadType || state.leadType;
+        container.dataset.leadType = preset;
+        container.innerHTML = '';
+
+        const form = createEl('form', 'grid grid-cols-1 gap-4 sm:grid-cols-2');
+        form.method = 'POST';
+        form.action = '#';
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          alert(t.form.success);
+        });
+
+        if (!compact) {
+          const wrapper = createEl('div', 'sm:col-span-2');
+          const label = createEl('label', 'mb-1 block text-sm font-medium text-slate-700', t.form.iAmInterestedIn);
+          const buttonsWrap = createEl('div', 'flex gap-2');
+
+          const pricingBtn = createEl('button', 'rounded-xl border px-3 py-2', t.cta.requestPricing);
+          pricingBtn.type = 'button';
+          pricingBtn.addEventListener('click', () => {
+            container.dataset.leadType = 'pricing';
+            state.leadType = 'pricing';
+            updateLeadButtons();
+          });
+
+          const demoBtn = createEl('button', 'rounded-xl border px-3 py-2', t.cta.bookDemo);
+          demoBtn.type = 'button';
+          demoBtn.addEventListener('click', () => {
+            container.dataset.leadType = 'demo';
+            state.leadType = 'demo';
+            updateLeadButtons();
+          });
+
+          buttonsWrap.append(pricingBtn, demoBtn);
+          const hidden = createEl('input');
+          hidden.type = 'hidden';
+          hidden.name = 'lead_type';
+          hidden.value = preset;
+          hidden.dataset.leadField = 'true';
+
+          wrapper.append(label, buttonsWrap, hidden);
+          form.appendChild(wrapper);
+        } else {
+          const hidden = createEl('input');
+          hidden.type = 'hidden';
+          hidden.name = 'lead_type';
+          hidden.value = preset;
+          hidden.dataset.leadField = 'true';
+          form.appendChild(hidden);
+        }
+
+        const nameField = buildFormField('name', t.form.name, true, 'text');
+        const emailField = buildFormField('email', t.form.email, true, 'email');
+        const orgField = buildFormField('org', t.form.org, true, 'text');
+        const roleField = buildSelectField('role', t.form.role, t.form.roleOptions);
+        const countryField = buildSelectField('country', t.form.country, t.form.countryOptions);
+        const eventTypeField = buildSelectField('event_type', t.form.eventType, t.form.eventTypeOptions, true);
+        const sizeField = buildSelectField('event_size', t.form.size, t.form.sizeOptions);
+
+        const timingField = buildSelectField('timing', t.form.timing, [
+          { label: 'MYLAPS', value: 'mylaps' },
+          { label: 'RACE RESULT', value: 'raceresult' },
+          { label: t.form.otherCsv, value: 'other' },
+        ]);
+
+        const goLiveField = buildFormField('go_live', t.form.goLive, false, 'text', 'MM/YYYY');
+
+        const messageField = createEl('div', 'sm:col-span-2');
+        const messageLabel = createEl('label', 'mb-1 block text-sm font-medium text-slate-700', t.form.message);
+        messageLabel.htmlFor = 'message';
+        const textarea = createEl('textarea', 'w-full rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--thrived-primary)]');
+        textarea.id = 'message';
+        textarea.name = 'message';
+        textarea.rows = compact ? 3 : 5;
+        textarea.placeholder = t.form.placeholder;
+        messageField.append(messageLabel, textarea);
+
+        const consentField = createEl('div', 'flex items-start gap-2 sm:col-span-2');
+        const consentInput = createEl('input');
+        consentInput.type = 'checkbox';
+        consentInput.id = 'consent-' + (compact ? 'modal' : 'main');
+        consentInput.name = 'consent';
+        consentInput.required = true;
+        consentInput.className = 'mt-1';
+        const consentLabel = createEl('label', 'text-sm text-slate-600', t.form.consent);
+        consentLabel.htmlFor = consentInput.id;
+        consentField.append(consentInput, consentLabel);
+
+        const submitField = createEl('div', 'sm:col-span-2');
+        const submit = createEl('button', 'w-full rounded-2xl bg-[var(--thrived-gold)] px-5 py-3 font-semibold text-[var(--thrived-dark)] shadow hover:shadow-lg sm:w-auto', t.form.submit);
+        submit.type = 'submit';
+        submitField.appendChild(submit);
+
+        form.append(nameField, emailField, orgField, roleField, countryField, eventTypeField, sizeField, timingField, goLiveField, messageField, consentField, submitField);
+        container.appendChild(form);
+      });
+
+      updateLeadButtons();
+    }
+
+    function buildFormField(name, labelText, required, type, placeholder) {
+      const wrapper = createEl('div');
+      const label = createEl('label', 'mb-1 block text-sm font-medium text-slate-700', labelText + (required ? ' *' : ''));
+      label.htmlFor = name;
+      const input = buildInput(name, type, placeholder);
+      input.required = !!required;
+      wrapper.append(label, input);
+      return wrapper;
+    }
+
+    function buildSelectField(name, labelText, options, multiple) {
+      const wrapper = createEl('div');
+      const label = createEl('label', 'mb-1 block text-sm font-medium text-slate-700', labelText);
+      label.htmlFor = name;
+      const select = buildSelect(name, multiple, options);
+      wrapper.append(label, select);
+      return wrapper;
+    }
+
+    function updateLeadButtons() {
+      document.querySelectorAll('.contact-form').forEach(container => {
+        const current = container.dataset.leadType || state.leadType;
+        container.dataset.leadType = current;
+        const field = container.querySelector('input[data-lead-field="true"]');
+        if (field) field.value = current;
+        const buttons = container.querySelectorAll('button[type="button"]');
+        buttons.forEach(btn => {
+          const isPricing = btn.textContent === translations.en.cta.requestPricing || btn.textContent === translations.fr.cta.requestPricing;
+          const desired = isPricing ? 'pricing' : 'demo';
+          if (desired === current) {
+            btn.className = 'rounded-xl border border-[var(--thrived-primary)] bg-[var(--thrived-primary)]/10 px-3 py-2';
+          } else {
+            btn.className = 'rounded-xl border border-slate-200 px-3 py-2';
+          }
+        });
+      });
+    }
+
+    function renderModal(t) {
+      const modalTitle = state.leadType === 'pricing' ? t.modal.pricingTitle : t.modal.demoTitle;
+      setText('modal-title', modalTitle);
+      setText('modal-kicker', t.modal.kicker);
+      const modalContainer = document.getElementById('contact-form-modal');
+      if (modalContainer) {
+        modalContainer.dataset.leadType = state.leadType;
+      }
+    }
+
+    function bindEvents() {
+      document.getElementById('hero-see-how')?.addEventListener('click', () => {
+        document.getElementById('how')?.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      ['switch-en', 'switch-en-mobile'].forEach(id => {
+        document.getElementById(id)?.addEventListener('click', () => switchLang('en'));
+      });
+      ['switch-fr', 'switch-fr-mobile'].forEach(id => {
+        document.getElementById(id)?.addEventListener('click', () => switchLang('fr'));
+      });
+
+      document.getElementById('modal-backdrop')?.addEventListener('click', closeModal);
+      document.getElementById('modal-close')?.addEventListener('click', closeModal);
+
+      document.addEventListener('click', event => {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+        const lead = target.getAttribute('data-open-modal');
+        if (lead) {
+          event.preventDefault();
+          state.leadType = lead === 'demo' ? 'demo' : 'pricing';
+          openModal();
+        }
+      });
+    }
+
+    function openModal() {
+      const modal = document.getElementById('contact-modal');
+      if (!modal) return;
+      modal.classList.remove('modal-hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      renderPage();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('contact-modal');
+      if (!modal) return;
+      modal.classList.add('modal-hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function switchLang(lang) {
+      if (state.lang === lang) return;
+      state.lang = lang;
+      renderPage();
+    }
+
+    function renderPage() {
+      const t = translations[state.lang];
+      document.documentElement.lang = state.lang === 'fr' ? 'fr' : 'en';
+      renderNav(t);
+      renderHero(t);
+      renderPSO(t);
+      renderFeatures(t);
+      renderHow(t);
+      renderIntegrations(t);
+      renderTestimonials(t);
+      renderPricing(t);
+      renderFaq(t);
+      renderLegal(t);
+      setText('contact-title', t.contact.title);
+      setText('pricing-title', t.pricing.title);
+      setText('pso-title', t.pso.title);
+      renderContactForms(t);
+      renderFooter(t);
+      renderModal(t);
+      updateLangButtons();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const heroBg = document.getElementById('hero-background');
+      if (heroBg) {
+        heroBg.style.background = 'radial-gradient(1200px 600px at 20% 10%, rgba(255,255,255,0.08), transparent 40%), radial-gradient(1000px 600px at 90% 10%, rgba(245,158,11,0.10), transparent 40%), linear-gradient(130deg, #3B0F8E 0%, var(--thrived-primary) 60%, #5B21B6 100%)';
+      }
+      bindEvents();
+      renderPage();
+    });
+  </script>
+</body>
+</html>
